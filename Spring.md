@@ -1001,3 +1001,549 @@
                assertThat(extendableBean.getName()).isEqualTo("My bean");
              }
 
+      ORM(Object Relational Mapping : 객체의 관계를 연결)
+      1. 객체와 DB의 테이블이 매핑을 이루는 것을 말한다.
+      2. 특정 데이터베이스에 종속된 개념이 아니고, 객체지향의 객체와 데이터베이스의 개체를 매핑시킨다는 추상적인 개념이다.
+      3. ORM을 자바에서 구현하기 위해서 사용되는 것이 JPA이다. 
+      4. ORM을 이용하면 SQL Query가 아닌 직관적인 코드(메서드)로서 데이터를 조작할 수 있다.
+
+      JPA(Java Persistent API)
+      1. JPA란 자바 ORM 기술에 대한 API 표준 명세를 의미한다.
+      2. JPA는 ORM을 사용하기 위한 인터페이스를 모아둔 것이다.
+      3. 자바를 이용해서 데이터를 관리(유지)하는 기법이다.
+      
+      Spring Data JPA : JPA 기술을 스프링 개발에서 이용할 수 있도록 돕는 라이브러리이다.
+
+      Query메서드명
+      1. By : criteria(표준들,기준들,척도들)의 시작을 가리키는 구별자로 동작한다.
+      2. Person이 Zipcode를 가지고 있는 Address를 가지고 있는 경우
+         ex) List<Person> findByAddressZipCode(ZipCode zipCode);
+             -> 이와 같이 표현하고 x.address.zipCode 이라는 속성에 접근하게 된다.
+                만약 Person에 AddressZip라는 속성이 있으면 x.addressZip.code로 잘못 접근한다.
+      3. Person이 Zipcode를 가지고 있는 Address를 가지고 있고, AddressZip이라는 속성도 가지고 있을 경우
+         ex) List<Person> findByAddress_ZipCode(ZipCode zipCode);
+             -> person의 code를 가져오지 않고 Addreess의 Zipcode를 가져오고 싶다면 ('_') 사용한다. ('_'뒤에도카멜케이스 사용)
+      4. first, top : 쿼리 결과 Limit
+         ex) Page<User> queryFirst10ByLastname(String lastname, Pageable pageable);
+             List<User> findFirst10ByLastname(String lastname, Sort sort);
+             Slice<User> findTop3ByLastname(String lastname, Pageable pageable);
+      5. And
+         ex) findByLastnameAndFirstname
+             -> ...where x.lastname = ? and x.firstname = ?
+      6. Or
+         ex) findByLastnameOrFirstname
+             -> ...where x.lastname = ? or x.firstname = ?
+      7. Is, Equals
+         ex) findByFirstname, findByFirstnameIs, findByFirstnameEquals
+             -> ...where x.firstname = ?
+      8. Between
+         ex) findByStartDateBetween
+             -> ...where x.startDate between ? and ?
+      9. LessThan
+         ex) findByAgeLessThan
+             -> ...where x.age < ?
+      10. LessThanEqual
+          ex) findByAgeLessThanEqual
+              -> ...where x.age <= ?
+      11. GreaterThan
+          ex) findByAgeGreaterThan
+              -> ...where x.age > ?
+      12. GreaterThanEqual
+          ex) findByAgeGreaterThanEqual
+              -> ...where x.age >= ?
+      13. After
+          ex) findByStartDateAfter
+              -> ...where x.startDate > ?
+      14. Before
+          ex) findByStartDateBefore
+              -> ...where x.startDate < ?
+      15. IsNull
+          ex) findByAgeIsNull
+              -> ...where x.age is null
+      16. IsNotNull, NotNull
+          ex) findByAge(Is)NotNull
+              -> ...where x.age not null
+      17. Like
+          ex) findByFirstnameLike
+              -> ...where x.firstname like ?
+      18. NotLike
+          ex) findByFirstnameNotLike
+              -> ...where x.firstname not like ?
+      19. StartingWith
+          ex) findByFirstnameStartingWith
+              -> ...where x.firstname like ? (parameter bound with appended % : %가 뒤에 붙은 매개 변수)
+      20. EndingWith
+          ex) findByFirstnameEndingWith
+              -> ...where x.firstname like ? (parameter bound with prepended % : %가 앞에 붙은 매개 변수)
+      21. Containing
+          ex) findByFirstnameContaining
+              -> ...where x.firstname like ? (parameter bound wrapped in % : %에 감싸진 매개 변수)
+      22. OrderBy
+          ex) findByAgeOrderByLastnameDesc
+              -> ...where x.age =? order by x.lastname desc
+      23. Not
+          ex) findByLastnameNot
+              -> ...where x.lastname <> ? : lastname은 ?가 아니다("<>").
+      24. In : Collection의 하위클래스를 받거나 배열, 가변인자들을 받을 수 있다.
+          ex) findByAgeIn(Collection<Age> ages)
+              -> ...where x.age in ?
+      25. NotIn : Collection의 하위클래스를 받거나 배열, 가변인자들을 받을 수 있다.
+          ex) findByAgeNotIn(Collection<Age> age)
+              -> ...where x.age not in ?
+      26. True
+          ex) findByActiveTrue()
+              -> ...where x.active = true
+      27. False
+          ex) findByActiveFalse()
+              -> ...where x.active = false
+      28. IgnoreCase : 대소문자 무시
+          ex) findByFirstnameIgnoreCase
+              -> ...where UPPER(x.firstname) = UPPER(?)
+
+      Repository 쿼리 키워드
+      (Logical keyword : Keyword expressions)
+      1.  AND                 : And
+      2.  OR                  : Or
+      3.  ATFER               : After, IsAfter
+      4.  BEFORE              : Before, IsBefore
+      5.  CONTAINING          : Containing, IsContaining, Contains
+      6.  BETWEEN             : Between, IsBetween
+      7.  STARTING_WITH       : StartingWith, IsStartingWith, StartsWith
+      8.  ENDING_WITH         : EndingWith, IsEndingWith, EndsWith
+      9.  EXISTS              : Exists
+      10. FALSE               : False, IsFalse
+      11. GREATER_THAN        : GreaterThan, IsGreaterThan
+      12. GREATER_THAN_EQUALS : GreaterThanEqual, IsGreaterThanEqual
+      13. IN                  : In, IsIn
+      14. IS                  : Is, Equals, (or no keyoword)
+      15. IS_NOT_NULL         : NotNull, IsNotNull
+      16. IS_NULL             : Null, IsNull
+      17. LESS_THAN           : LessThan, IsLessThan
+      18. LESS_THAN_EQUAL     : LessThanEqual, IsLessThanEqual
+      19. LIKE                : Like, IsLike
+      20. NEAR                : Near, IsNear
+      21. NOT                 : Not, IsNot
+      22. NOT_IN              : NotIn, IsNotIn
+      23. NOT_LIKE            : NotLike, IsNotLike
+      24. REGEX               : Regex, MatchesRegex, Matches
+      25. TRUE                : True, IsTrue
+      26. WITHIN              : WithIn, IsWithIn
+      
+      @Query : 비교적 간단한 쿼리들에 사용한다.
+               @Query메소드들 통해서 그들을 도메인 클래스에 어노테이션 하지 않고 직접적으로 바인딩할수가 있다.
+               domain 클래스에서 영속 특징을 가진 정보를 없애게 해주며, 쿼리를 Repository 인터페이스 근처로 위치하게 해준다.
+               ex) public interface UserRepository extends JpaRepository<User, Long> {
+                     @Query("select u from User u where u.emailAddress = ?")
+                     User findByEmailAddress(String emailAddress);
+                   }
+                   --------------------------------------------------------------------
+                   public interface UserRepository extends JpaRepository<User, Long> {
+                     @Query("select u from User u where u.firstname like %?1")
+                     List<User> findByFirstnameEndsWith(String firstname);
+                   }
+
+      Spring Data JPA 레퍼런스 문서 번역 : http://arahansa.github.io/docs_spring/jpa.html
+      Querydsl 레퍼런스 문서 번역 : http://www.querydsl.com/static/querydsl/4.0.1/reference/ko-KR/html_single/
+
+      부트스트랩(Bootstrap) : 웹사이트를 쉽게 만들 수 있게 도와주는 HTML, CSS, JS 프레임워크이다.
+                             하나의 CSS로 휴대폰, 태블릿, 데스크탑까지 다양한 기기에서 작동한다.
+                             다양한 기능을 제공하여 사용자가 쉽게 웹사이트를 제작, 유지, 보수할 수 있도록 도와준다.
+
+      리펙토링
+      1. 소프트웨어를 보다 쉽게 이해할 수 있도록 만드는 작업이다.
+      2. 리팩토링은 들어가는 리소스를 최소화하기 위해서 외부동작을 바꾸지 않으면서 내부 구조를 개선하는 방법으로 진행이 된다.
+      3. ex) - 중복된 코드를 하나의 메서드로 빼낸다.
+             - 메서드 이름이 지나치게 길 때 한 번에 기능을 파악할 수 있도록 한다.
+             - 클래스가 지나치게 클 때 중복된 변수가 없는지 확인한다.
+             - 클래스가 역할을 하고 있지 않을 때 제거한다.
+             - 필요하지 않는 기능을 위한 코드는 제거한다.
+             - 임시 필드(특정 환경에서만 set과 같이 사용되는 경우)가 있을 때 제거한다.
+             - 메시지 체인(어떤 객체를 얻기위해 다른 객체에 물어보고 다른 객체가 또 다른 객체에게 물어보는 것)이 있을 때 제거한      
+               다.
+             - 미들 맨(클래스의 인터페이스에서 대부분 다른 클래스로 위임을 하고 있는 클래스)이 있을 때 제거한다.
+             - 클래스들이 결합도가 높을 때 리팩토링이 필요하다.
+             - 다른 인터페이스를 가진 대체 클래스가 있을 때 중복을 제거한다.
+             - 불완전한 라이브러리 클래스는 제거한다. (필요한 기능을 가지고 있지 않거나 추가하는 것을 거부하는 라이브러리 클래      
+               스)
+             - 데이터 클래스(필드와 그 필드의 set/get 메서드만 있는 클래스)가 있을 때 제거한다.
+             - 클래스 상속 구조가 잘못 되었을 때 제거한다.
+             - 주석이 많은 코드는 불필요한 주석을 제거한다.
+             - 하나의 메서드에 두 가지 기능이 있을 때 2개로 나눠준다.
+
+      메타 어노테이션 : 메타 어노테이션을 이용해 커스텀 어노테이션을 작성할 수 있다.
+                       커스텀 어노테이션 : 1. 어노테이션을 정의한다.
+                                          2. 어노테이션을 클래스에서 사용한다.(타겟에 적용)
+                                          3. 어노테이션을 이용하여 실행한다.
+                       종류
+                       1. @Retention : 자바 컴파일러가 어노테이션을 다루는 방법을 기술하며, 특정 시점까지 영향을 미치는지를 결정한 
+                                       다.
+                                       - RetentionPolicy.SOURCE : 컴파일 전까지만 유효(컴파일 이후에는 사라짐)
+                                       - RetentionPolicy.CLASS : 컴파일러가 클래스를 참조할 때까지 유효
+                                       - RetentionPolicy.RUNTIME : 컴파일 이후에도 JVM에 의해 계속 참조가 가능(리플렉션 사용)
+                                         *리플렉션 : 구체적인 클래스 타입을 알지 못해도, 그 클래스의 메소드, 타입, 변수들을 접근      
+                                                     할 수 있도록 해주는 자바 API이다.
+                       2. @Target : 어노테이션을 적용할 위치를 선택한다.
+                                    - ElementType.PACKAGE : 패키지 선언
+                                    - ElementType.TYPE : 타입 선언
+                                    - ElementType.ANNOTATION_TYPE : 어노테이션 타입 선언
+                                    - ElementType.CONSTRUCTOR : 생성자 선언
+                                    - ElementType.FIELD : 멤버 변수 선언
+                                    - ElementType.LOCAL_VARIABLE : 지역 변수 선언
+                                    - ElementType.METHOD : 메서드 선언
+                                    - ElementType.PARAMETER : 전달인자 선언
+                                    - ElementType.TYPE_PARAMETER : 전달인자 타입 선언
+                                    - ElementType.TYPE_USE : 타입 선언
+                       3. @Documneted : 해당 어노테이션을 Javadoc에 포함시킨다.
+                                        javadoc2으로 api 문서를 만들 때 어노테이션에 대한 설명도 포함하도록 지정해준다.
+                                        *javadoc : 자바에서 지정한 형태의 주석들을 인식하여 html로 된 API 문서 형태로 만들어주는       
+                                                   도구이다.
+                       4. @Inherited : 어노테이션의 상속을 가능하게 한다.
+                       5. @Repeatable : Java8부터 지원하며, 연속적으로 어노테이션을 선언할 수 있게 해준다.
+
+      YAML(YAML Ain't Markup Language) : 여러 프로그래밍 언어에서 사용 가능한 가볍고 이해하기 쉬운 형태를 표방하는 데이터 직렬화 
+                                         양식이다.
+
+      @ModelAttribute
+      1. 도메인 오브젝트나 DTO의 property에 요청 파라미터를 바인딩해서 한번에 받을 수 있다. (@RequestParam은 1:1 매칭)
+         ex)  public ModelAndView userSave(@ModelAttribute("userVo") UserVO userVo, Model model)
+              -> @ModelAttribute("userVO")를 @ModelAttribute로 가능하다.
+      2. submit된 폼의 내용을 저장해서 전달받거나, 다시 view로 넘겨서 출력하기 위해 사용된다.
+      3. @ModelAttribute는 생략이 가능하다.
+      4. 컨트롤러가 retrun하는 Model에 파라미터로 전달한 오브젝트를 자동으로 추가해준다.
+         -> 다른 이름을 지정하여 사용할 수 있다.
+      5. @ModelAttribute가 설정된 메서드는 @RequestMapping 어노테이션이 적용된 메서드보다 먼저 호출된다.
+      6. @ModelAttribute 메서드 실행 결과로 리턴된 객체는 자동으로 Model에 저장된다.
+      7. view에서 사용할 데이터를 설정할 수 있다.
+
+      slf4j(simple Logging Facade for Java) : 다양한 로깅 프레임 워크에 대한 단순한 Facade 또는 추상화 역할을 한다.
+                                              사용자가 원하는 로깅 프레임 워크를 연결할 수 있다.
+                                              Facade Pattern을 적용한 로깅 프레임워크이다.
+
+      Facade Pattern : 통합된 인터페이스를 제공할 수 있는 패턴이다.
+                       -> Facade : 보다 복잡한 기본 또는 구조 코드를 마스킹하는데 인터페이스로 사용되는 객체이다.
+      - 특징
+        1. 개발시점에 로깅 프레임워크를 선택할 수 있다.
+        2. log4j나 logback 로깅 프레임워크를 지원한다.
+        3. JVM에 의해 유효성 체크가 되고, 바인딩된 로깅 프레임워크가 없으면 아무런 동작도 하지 않는다.
+
+      - 사용이유 : spring MVC에서 service(interface)와 serviceImpl로 하는 이유와 동일하다.
+                  slf4j의 인터페이스 코드를 사용하고 실제 로깅을 처리하는 구현체는 로깅 프레임워크(log4j, logback)에서 구현된다.
+
+      Logging(로깅) : 프로그램 개발 중이나 완료 후 발생할 수 있는 오류에 대해 디버깅하거나 운영중인 프로그램 상태를 모니터링 하기 
+                      위해 필요한 정보(로그)를 기록하는 것을 말한다.
+
+      Log4j : 디버깅을 위한 로그문의 출력을 다양하게 할 수 있도록 도와주는 오픈소스이다.
+              자바기반 로깅 유틸리티이다.
+              - 속도에 최적화되어 있다.
+              - 멀티스레드 환경에서 사용해도 안전하다.
+              - XML 형식으로 수정 적용 가능하다.
+              - 로그가 출력될 대상과 출력 방법을 Appender 인터페이스로 할 수 있다.
+              - 기본적으로 최상위 logger인 Root logger을 설정해 주어야 한다.
+
+              1. 구조
+                 - Logger(Category) : 로깅 메세지를 Appender에 전달한다.
+                                      개발자가 직접 로그 출력 여부를 런타임에 조정한다.
+                 - Appender : 로그의 출력 위치를 결정한다. (파일, 콘솔, DB 등)
+                              -> log4j의 API문서의 Appender로 끝나는 클래스들의 이름으로 출력 위치를 알 수 있다.
+                 - Layout : 어떤 형식으로 출력할 것인지 출력 layout을 결정한다.
+      
+              2. 레벨 : 여러 곳에서 로그 사용 시에 레벨을 설정하고, 개발완료 후 따로 지우거나 주석처리하지 않고 로그레벨을 설정하여       
+                        원하는 로그만 출력 가능하다.
+                 - FATAL : 아주 심각한 에러가 발생한 상태로 시스템적으로 심각한 문제가 발생하여 어플리케이션 작동이 불가능한 경우이      
+                           다.
+                           일반적으로 어플리케이션에서는 사용할 일이 없다.
+                 - ERROR : 요청을 처리하는 중 문제가 발생한 상태를 나타낸다.
+                 - WARN : 처리 가능한 문제이지만, 향후 에러의 원인이 될 수 있는 경고성 메시지를 나타낸다.
+                 - INFO : 로그인, 상태변경과 같은 정보성 메시지를 나타낸다.
+                 - DEBUG : 개발시 디버그 용도로 사용한 메시지를 나타낸다.
+                 - TRACE : log4j1.2.12에서 추가된 레벨로, DEBUG 레벨이 너무 광범위한 것을 해결하기 위해서 조금 더 상세한 상태를       
+                           나타낸다.
+                           -> TRACE > DEBUG > INFO > WARN > ERROR > FATAL 순서로 자세히 표현된다.
+                           -> FATAL > ERROR > WARN > DEBUG 순서로 우선순위가 높다.
+                              : 현재 요청한 로깅의 우선순위가 카테고리(1.구조의 Logger)의 우선순위와 같거나 높으면 로깅 요청이 가 
+                                능하다.
+
+              3. Log4j Pattern option
+                 - %p : DEBUG, INFO, WARN, ERROR, FATAL 등의 priority(우선순위) 출력
+                 - %m : 로그내용 출력
+                 - %d : 로깅 이벤트가 발생한 시간 출력
+                        ex)포맷은 %d{HH:mm:ss} 같은 형태의 SimpleDateFormat
+                 - %f : 로그 이벤트가 발생된 쓰레드의 이름 출력
+                 - %F : 로깅이 발생한 프로그램 파일명 출력
+                 - %l : 로깅이 발생한 caller의 정보 출력
+                 - %L : 로깅이 발생한 caller의 라인수 출력
+                 - %M : 로깅이 발생한 method 이름 출력
+                 - % : % 표시 출력
+                 - %n : 플랫폼 종속적인 개행문자 출력
+                 - %c : 카테고리 출력
+                        ex)카테고리가 a.b.c 처럼 되어있다면 %c{2}는 b.c 출력
+                 - %C : 클래스명 출력
+                        ex)클래스구조가 org.apache.xyz.SomeClass 처럼 되어있다면 %C{2}는 xyz.SomeClass 출력
+                 - %r : 어플리케이션 시작 이후 부터 로깅이 발생한 시점의 시간(milliseconds) 출력
+                 - %x : 로깅이 발생한 thread와 관련된 NDC(nested diagnostic context) 출력
+                 - %X : 로깅이 발생한 thread와 관련된 MDC(mapped diagnostic context) 출력
+
+              4. Log4j 주요 클래스
+                 - ConsoleAppender : 콘솔에 로그 메시지 출력 / org.apache.log4j1.ConsoleAppender
+                 - FileAppender : 파일에 로그 메시지 기록 / org.apache.log4j.FileAppender
+                 - RollingFileAppender : 파일 크기가 일정 수준 이상이 되면 기존 파일을 백업파일로 바꾸고 처음부터 기록 /       
+                                         org.apache.log4j.rolling.RollingFileAppender
+                 - DailyRollingFileAppender : 일정 기간 단위로 로그 파일을 생성하고 기록 / 
+                                              org.apache.log4j.DailyRollingFileAppender
+                 - JDBCAppender : DBdp 로그를 출력 / org.apache.log4j.jdbc.JDBC Appender
+                 - SMTPAppender : 로그 메시지를 이메일로 전송
+                 - NTEventAppender : 윈도구 시스템 이벤트 로고로 메시지 전송
+
+              5. logger 구성요소
+                 -> logger : Appender의 주요 설정을 포함한 다양한 설정 항목을 가지고 있는 객체(Logger)에 이름을 부여하여 필요한 
+                             상황에 맞게 적절한 Logger를 호출하여 사용할 수 있다.
+                 - name : 사용하게 될 logger class 혹은 package명
+                 - level : log의 레벨 중에 하나를 선택한다.
+                 - appender-ref : 로그의 출력 포멧(방식)을 설정한다.
+                   ex) <appender-ref ref="console" />
+                       -> "console"은 Appender의 name이다.
+                 - additivity : 'false'일 경우 root로그와 두 번 중복되어 찍히지 않도록 한다.
+                                -> false일 때 additivity="false"를 찍은 logger의 내용을 제외한 root의 log가 출력된다.
+
+              6. Logger요소
+                 - jdbc.sqlonly : SQL문만을 로그로 남기며, PreparedStatement일 경우 관련된 argument 값으로 대체된 SQL문이 보여 
+                                  진다.
+                 - jdbc.sqltiming : SQL문과 해당 SQL을 실행시키는데 수행된 시간 정보(milliseconds)를 포함한다.
+                 - jdbc.audit : ResultSet을 제외한 모든 JDBC 호출 정보를 로그로 남긴다. 많은 양의 로그가 생성되므로 특별히 JDBC       
+                                문제를 추적해야 할 필요가 있는 경우를 제외하고는 사용을 권장하지 않는다.
+                 - jdbc.resultset : ResultSet을 포함한 모든 JDBC 호출 정보를 로그로 남기므로 매우 방대한 양의 로그가 생성된다.
+
+              7. Appender 요소
+                 -> 로그의 기록을 담당하는 Appender에게 출력위치(콘솔, 파일 등)나 출력 내용(날짜/시간, 레벨, 스레드명 등)에 대한 
+                    패턴을 설정 할 수 있다.
+                 - ConsoleAppender : org.apache.log4j.ConsoleAppender 콘솔에 로그 메시지를 출력한다.
+                 - FilterAppender : org.apache.log4j.FileAppender 로그 메시지를 지정된 파일에 기록한다.
+                 - RollingFileAppender : org.apache.log4j.RollingFileAppender 파일 크기가 일정 수준 이상이 되면 기존 파일을 백      
+                                         업파일로 두고 처음부터 다시 기록한다.
+                 - DailyRollingFileAppender : org.apache.log4j.Daily.Rolling.File.Appender 일정 기간 단위로 로그 파일을 생성 
+                                              하고 기록한다.
+
+              ex) prototype-become-developer 게시판 예제
+                  1) <!-- Application Loggers -->
+                     <logger name="kr.co.prototype" additivity="false">
+                        <level value="info" />
+                        <appender-ref ref="console" />
+                     </logger>
+                     -> kr.co.prototype에 대한 서버 로그를 출력
+                        <appender-ref ref="console" />가 있어야 콘솔창에 로그가 출력된다.
+                  
+                   2) <logger name="org.mybatis.spring.SqlSessionUtils" additivity="false">
+                         <level value="info" />
+                      </logger>
+                      -> root에서 debug로 출력시킨 데이터 중에 불필요한 데이터가 라이브러리에 debug로 설정되어 있어 debug때 출력          
+                         되지 않도록 info로 레벨을 낮추었다.
+
+                   3) <!-- Root Logger -->
+                      <root>
+                         <priority value="debug" />
+                         <appender-ref ref="console" />
+                      </root>
+
+              8. 서버 로그 확인법
+                 1) private static final Logger logger = LoggerFactory.getLogger(BoardController.class);  // Logger, 
+                    LoggerFactory는 org.slf4j
+                    로 컨트롤러에 로그 생성
+                 2) 로그를 출력할 컨트롤러 메서드에 logger.info("asbds"); 추가
+                    -> log4j.xml에 설정이 되어있고 설정된 레벨이 일치할 경우 'asbds'가 콘솔창에 출력된다.
+
+              9. 로그 설정법
+                 1) 스프링 프로젝트를 만들면 pom.xml에 로그 라이브러리가 자동으로 내장되어 있기 때문에 따로 라이브러리를 등록하지 
+                    않는다.
+                 2) log4j.xml에서 기본 Appenders(name="console")을 두고 새로운 Appenders(name="console-infolog")를 추가한다.
+                    ex) <appender name="console-infolog" class="org.apache.log4j.ConsoleAppender">
+                           <layout class="org.apache.log4j.PatternLayout">
+                              <param name="ConversionPattern" value="%d{yy-MM-dd HH:mm} / %5p / [%c] / %F / %L Line /       
+                              %m%n" />
+                           </layout>
+                        </appender>
+                 3) Application Loggers에는 로그 레벨은 debug로, console Appender를 참조한다.
+                    ex) <logger name="kr.co.prototype" additivity="false">
+                           <level value="debug" />
+                           <appender-ref ref="console" />
+                        </logger>
+                 4) Query Loggers
+                    ex) <logger name="first" additivity="false">
+                           <level value="INFO" />
+                           <appender-ref ref="console-infolog"/>
+                        </logger>
+                        
+                        <logger name="jdbc.resultsettable" additivity="false">
+                           <level value="INFO" />
+                           <appender-ref ref="console" />
+                        </logger>
+                  5) Root Logger에는 root의 로그 레벨을 off로 설정한다.
+                     ex) <root>
+                           <priority value="off" />
+                           <appender-ref ref="console" />
+                        </root>
+      
+                 * 참고 : https://addio3305.tistory.com/43
+
+              10. 파일로고 생성하기
+                  <appender name="rolling" class="org.apache.log4j.RollingFileAppender">
+                     <param name="file" value="C:/Users/owner/Documents/prototype-become-developer/data/logfile.log" />
+                     -> value값 주소(프로젝트안의 data 폴더)로 logfile.log 파일을 생성한다.
+                     <param name="Append" value="true" />
+                     -> Append : 출력
+                     <param name="DatePattern" value="'.'yyyy-MM-dd-hh-mm" />
+                     <param name="MaxFileSize" value="10MB" />
+                     -> 파일 최대 크기 10MB
+                     <param name="MaxBackupIndex" value="7"/>
+                     -> 7일지나면 삭제
+                     <layout class="org.apache.log4j.PatternLayout">
+                        <param name="ConversionPattern" value="%d{yy-MM-dd HH:mm} / %5p / [%c] / %F / %L Line / %m%n"/>
+                     </layout>
+                  </appender>
+
+      Logback : log4j를 만든 개발자가 log4j를 토대로 새롭게 만든 로깅 라이브러리, 로깅 프레임워크이다.
+                - 사용이유
+                1.  더 빠른 성능
+                    -> logback은 오랫동안 검증된 log4j 기반으로 재작성되어 성능이 10배 정도 개선되고 메모리 점유도 적다.
+                2.  광범위한 배터리 테스트
+                    -> log4j 시절부터 오랜 기간 동안 광범위한 테스트가 진행되었고 logback은 더 많은 테스트의 반복과정을 수행했기               
+                       때문에 퀄리티가 높다.
+                3.  logback-classic은 기본적으로 slf4j를 사용한다.
+                    -> logback은 3가지 컴포넌트(componet : 독립적인 단위모듈)로 구성
+                       - logback-core : 핵심 코어 컴포넌트
+                       - logback-classic : slf4j에서 사용가능하도록 만든 플러그인 컴포넌트
+                       - logback-access : HTTP 요청에 대한 강력한 디버깅 기능을 제공하는 컴포넌트
+                4.  광범위한 문서화
+                    -> 레퍼런스 매뉴얼과 지속적이면서 상세한 메뉴얼 제공한다.
+                5.  XML 또는 Groovy의 구성 파일
+                    -> xml syntax(구문)과 Groovy syntax도 지원한다.
+                       -> *Groovy : 자바에 파이썬, 루비, 스몰토크 등의 특징을 더한 동적 객체 지향 프로그래밍 언어이다.
+                6.  configure 파일의 자동 재로드
+                    -> 실행중인 프로그램의 로그 설정을 변경하고 싶을 때, 다른 라이브러리의 경우 실행중인 프로그램의 재시작이 필요하              
+                       지만 logback은 재시작없이 설정을 적용시킬 수 있다.
+                       -> logback은 지정된 시간마다 설정파일을 스캔하는 별도의 스레드가 있기 때문이다.
+                7.  input/output 실패에 대한 복구
+                    -> 원격 서버 또는 연결에 일시적 장애가 발생하여 input/output 실패할 경우 기존 라이브러리에서는 서버 복구 시점              
+                       까지의 프로그램 중단 및 재시작이 필요하지만
+                       logback은 서버 중지 없이 장애 발생시점부터 자동복구를 지원한다.
+                8.  오래된 로그 아카이브의 자동 제거
+                    -> 아카이브(archive) : 저장해서 보관된 파일을 시간 또는 갯수의 설정에 따라 자동을 삭제 가능하다.
+                9.  아카이브된 로그 파일의 자동 압축
+                    -> 자동압축을 지원한다.
+                10. prudent mode 기능
+                    -> 하나의 서버에서 다수의 JVM이 기동 중일 때, 하나의 파일에 로그를 수집할 때 사용할 수 있다.
+                11. Lillith 기능
+                    -> 현재 발생하는 로그 이벤트에 대한 상태 정보를 볼 수 있는 뷰어
+                12. configure 파일의 조건부 처리 기능
+                13. filter 기능
+                    -> 로깅을 남길지, 말지를 핸들링할 수 있다.
+                14. sifting Appender기능(Appender 선별 기능)
+                    -> 로그 파일을 특정 주제별로 분류할 수 있다.
+                       ex) HTTP session별, SQL 명령어별 등등
+                15. stack traces with packaging data 기능
+                    -> Exception 발생시 참조했던 외부 라이브러리 버전 출력 가능하다.
+                16. logback-access, i.e HTTP-access logging wih brains, is an integral part of logback
+                    -> HTTP 디버깅을 제공한다.
+
+      - 사용방법
+        1. pom.xml에서 기본으로 설정되어있는 로그 라이브러리에 log4j-over-slf4j(log4j를 slf4j로 마이그레이션(이전, 변경)), 
+           logback-classic, logback-core를 추가한다.
+           ex) <dependency>
+                  <groupId>org.slf4j</groupId>
+                  <artifactId>log4j-over-slf4j</artifactId>
+                  <version>1.7.21</version>
+               </dependency>
+          
+               <dependency>
+                  <groupId>ch.qos.logback</groupId>
+                  <artifactId>logback-classic</artifactId>
+                  <version>1.1.7</version>
+               </dependency>
+               
+               <dependency>
+                  <groupId>ch.qos.logback</groupId>
+                  <artifactId>logback-core</artifactId>
+                  <version>1.1.7</version>
+               </dependency>
+        2. pom.xml에서 기존의 log4j를 자동으로 slf4j가 log4j에게 로깅 처리를 호출하는 라이브러리인 slf4j-log4j12를 제거한다.
+           -> (Third party)써드파티 라이브러리에도 slf4j-log4j12가 있을 수 있으니 확인해야 한다.
+        3. log4j.xml 위치에 logback.xml 파일을 추가한다.
+           -> log4j와 logback의 xml 형식이 다르다.
+              ex) <<log4j.xml>>
+                  <?xml version="1.0" encoding="UTF-8"?>
+                  <!DOCTYPE log4j:configuration PUBLIC "-//APACHE//DTD LOG4J 1.2//EN" "log4j.dtd">
+                  <log4j:configuration xmlns:log4j="http://jakarta.apache.org/log4j/">
+                                                      ↕
+                  <<logback.xml>>
+                  <?xml version="1.0" encoding="UTF-8"?>
+                  <configuration>
+        4. logback.xml을 작성한다.
+
+        * 참고 : https://pshcode.tistory.com/124
+
+      트랜잭션(Transactio)
+      : 데이터베이스의 상태를 바꾸는 기능을 수행하기 위한 작업의 단위이다.
+        - 트랜잭션이 정상적으로 동작하려면 성공 또는 실패가 한번에 일어나야 한다. (All or Nothing)
+        - Commit : 트랜잭션의 결과를 DB에 반영한다.
+        - Rollback : 트랜잭션 결과를 DB에 반영하지 않는다.
+
+        트랜잭션의 성질
+        - 원자성(Atomicity) : 한 트랜잭션 내에서 실행한 작업들은 하나로 간주한다. (모두 성공 or 모두 실패)
+        - 일관성(Consistency) : 일관성있는 데이터베이스 상태를 유지한다.
+        - 격리성(Isolation) : 동시에 실행되는 트랜잭션들은 서로 영향을 미치지 않도록 격리해야 한다.
+        - 지속성(Durability) : 트랜잭션을 성공적으로 마치면 결과는 항상 저장되어야 한다.
+     
+        트랜잭션의 전파옵션(propagation)
+        : 설정하지 않으면 default값은 REQUIRED이다.
+        * nontransactionally : 트랜잭션없이, 비트랜잭션, 원자성이 없음.
+        ex) @Transactional(propagation = REQUIRED)
+     
+        - REQUIRED : 부모 트랜잭션 내에서 실행하며, 부모 트랜잭션이 없을 경우 새로운 트랜잭션 생성한다.
+                     미리 시작된 트랜잭션이 있으면 참여하고 없으면 새로 시작한다.
+     
+        - REQUIRES_NEW : 부모 트랜잭션을 무시하고 무조건 새로운 트랜잭션 생성한다.
+                         이미 진행 중인 트랜잭션이 있으면 트랜잭션을 잠시 보류시키고 새로운 트랜잭션을 생성한다.
+     
+        - SUPPORT : 부모 트랜잭션 내에서 실행하며 부모 트랜잭션이 없을 경우 nontransactionally로 실행한다.
+                    이미 시작된 트랜잭션이 있으면 참여하고 그렇지 않으면 트랜잭션 없이 진행하게 만든다. 
+     
+        - MANDATORY : 부모 트랜잭션 내에서 실행되며 부모 트랜잭션이 없을 경우 예외가 발생한다.
+                      REQUIRED와 비슷하게 이미 시작된 트랜잭션이 있으면 참여하지만 트랜잭션이 시작된 것이 없으면 새로 시작하는 대     
+                      신 예외를 발생시킨다.
+     
+        - NOT_SUPPORT : nontransactionally로 실행하며 부모 트랜잭션 내에서 실행될 경우 일시 정지된다.
+                        트랜잭션을 사용하지 않게 하고 이미 진행 중인 트랜잭션이 있으면 보류시킨다.
+
+        - NEVER : nontransactionally로 실행되며 부모 트랜잭션이 존재한다면 예외가 발생한다.
+                  트랜잭션을 사용하지 않도록 강제한다.
+                  이미 진행 중인 트랜잭션도 존재하면 안되고, 있다면 예외를 발생시킨다.
+     
+        - NESTED : 해당 메서드가 부모 트랜잭션에서 진행될 경우 별개로 커밋되거나 롤백될 수 있다.
+                   둘러싼 트랜잭션이 없을 경우 REQUIRED와 동일하게 작동한다.
+                   이미 진행중인 트랜잭션이 있으면 중첩 트랜잭션을 시작한다.
+                   (중첩 트랜잭션 : 트랜잭션 안에 다시 트랜잭션을 만드는 것)
+                   독립적인 트랜잭션을 만드는 REQUIRES_NEW와는 다르다.
+
+        선언적 트랜잭션 속성(@Transactional)
+        - propagation : 트랜잭션 전파 규칙 설정, 기본값은 propagation.REQUIRED
+        - isolation : 트랜잭션 격리 레벨 설정
+        - readOnly : 읽기 전용 여부 설정(트랜잭션이 하부 데이터저장소에 대해 읽기 작업만 수행하고 수정 등의 작업은 하지 않는다.)
+        - rollbackFor : 트랜잭션을 롤백할 예외 타입 설정 ex)rollbackFor={Exception.class}
+        - noRollbackFor : 트랜잭션을 롤백하지 않을 예외타입 설정 ex)noRollbackFor={Exception.class}
+        - timeout : 트랜잭션의 타임아웃을 초단위로 설정
+
+      (java) optional : NullPointerException을 처리하는 null 체크
+                        null 이외의 값이 포함되는 컨테이너 객체 값이 존재하는 경우, isPresent()반환하고 get()값을 반환한다.
+                        ex) return Optional.ofNullable(mapper.findOne(seq)).orElseThrow(ResourceNotFoundException::new);
+                            -> .ofNullable : null를 체크한다.
+                               orElseThrow : 예외를 던진다.
+
+      Model addAttribute(String name, Object value) : value객체를 name이름으로 추가하고, view 코드에서는 name으로 지정한 이름을 
+                                                      통해서 value를 사용한다.
+      Model addAttribute(Object value) : value의 패키지 이름을 제외한 단순 클래스 이름을 모델이름으로 사용하고, 첫 글짜는 소문자 
+                                         로 처리한다.
+                                         value가 배열이거나 콜렉션인 경우 첫 번째 원소의 클래스 이름뒤에 "List"를 붙여 모델 이름 
+                                         으로 사용하고, 클래스 이름의 첫자는 소문자로 처리한다.
+      Model addAllAttributes(Collection<?> values) : addAttribute(Object value)메서드를 이용해서 콜랙션에 포함된 객체들을 차례 
+                                                     대로 추가한다.
+      Model addAllAttributes(Map<String, ?>attributes) : Map에 포함된 <키,값>에 대해 키를 모델이름으로 사용해서 값을 모델로 추 
+                                                         가한다.
