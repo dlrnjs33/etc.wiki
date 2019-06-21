@@ -1,1 +1,9 @@
-Welcome to the etc wiki!
+Java
+
+Mybatis
+
+JavaScript
+
+Jquery
+
+기타
