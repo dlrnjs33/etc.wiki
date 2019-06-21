@@ -4,3 +4,5 @@
 * ### [JavaScript, Jquery](https://github.com/dlrnjs33/etc/wiki/JavaScript,Jquery)
 * ### [기타용어](https://github.com/dlrnjs33/etc/wiki/기타용어)
 * ### [Git,SoureTree](https://github.com/dlrnjs33/etc/wiki/Git,SoureTree)
+* ### [PostgreSQL](https://github.com/dlrnjs33/etc/wiki/Git,PostgreSQL)
+* ### [etc](https://github.com/dlrnjs33/etc/wiki/Git,etc)
