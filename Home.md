@@ -1,5 +1,5 @@
 * ### [Java](https://github.com/dlrnjs33/etc/wiki/Java)
-* ### Mybatis
-* ### JavaScript
-* ### Jquery
-* ### 기타
+* ### [Mybatis](https://github.com/dlrnjs33/etc/wiki/Mybatis)
+* ### [JavaScript](https://github.com/dlrnjs33/etc/wiki/JavaScript)
+* ### [Jquery](https://github.com/dlrnjs33/etc/wiki/Jquery)
+* ### [기타](https://github.com/dlrnjs33/etc/wiki/기타)
