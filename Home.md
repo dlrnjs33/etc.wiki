@@ -1,5 +1,5 @@
 * ### [Spring](https://github.com/dlrnjs33/etc/wiki/Spring)
 * ### [Java](https://github.com/dlrnjs33/etc/wiki/Java)
 * ### [Mybatis](https://github.com/dlrnjs33/etc/wiki/Mybatis)
-* ### [JavaScript, Jquery](https://github.com/dlrnjs33/etc/wiki/JavaScript)
+* ### [JavaScript, Jquery](https://github.com/dlrnjs33/etc/wiki/JavaScript, Jquery)
 * ### [기타](https://github.com/dlrnjs33/etc/wiki/기타)
