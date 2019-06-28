@@ -685,6 +685,259 @@
         6. JSON.stringify() : 자바스크립트 객체를 JSON 문자열로 변환한다.
 
 
+      # 웹 브라우저 객체
+        - 레벨 0 DOM에서는 클라이언트 측 객체 계층 구조를 통해 다양하게 접근 가능하다.
+          ex) <body>
+              <form name = "fm">
+              이름 : <input type = "text" name = "name" size = 10 />
+              <input type = "submit" value = "송신" />
+              </form>
+              </body>
+              ...
+
+              -> document.fm.name.value
+                 document.forms[0].elements[0].value
+                 document.forms['fm'].elements['name'].value
+                 document['fm']['name'].value
+
+
+      # HTML DOM
+        - DOM 표준 레벨 1 : 1) Node와 Element.Attr, Document 같은 코어 DOM 인터페이스들이 정의되어 있다.
+                           2) HTML에 특화되어 있는 다양한 인터페이스들도 정의되어 있다.
+
+        - DOM 표준 레벨 2 : 레빌 1을 확장하고, 문서 이벤트와 CSS 관련 표준 API를 정의하고, Core 모듈, HTML 모듈, CSS 모듈, 
+                            Events 모듈과 같은 모듈화로 구성되어있다.
+
+
+      # 주요 노드 타입 (아래 표 참고↓)
+| 인터페이스 | nodeType 상수 | nodeType 값 |
+| ---------- | :--------- | :----------: |
+| Element | Node.ELEMENT_NODE | 1 |
+| Attr | Node.ATTRIBUTE_NODE | 2 |
+| Text | Node.TEXT_NODE | 3 |
+| Comment | Node.COMMENT_NODE | 8 |
+| Document | Node.DOCUMENT | 9 |
+
+
+      # DOM HTML API를 이용한 HTML 문서 요소 접근 및 조작
+        1. API 용도 - 문서 순회
+           1) Node.childNodes : Node 객체의 배열 객체처럼 작동하는 NodeList 객체로 자식 노드 객체들에 대한 참조를 가지고 있다.
+           2) Node.firstChild : 첫 번째 자식노드 객체를 참조한다.
+           3) Node.lastChild : 마지막 자식노드 객체를 참조한다.
+           4) Node.nextSibling : 인접한 다음 형제노드 객체를 참조한다.
+           5) Node.previousSibling : 인접한 이전 형제노드 객체를 참조한다.
+
+        2. API 용도 - 문서 내 요소 찾기
+           1) Document.getElementByTagName(tag) : 태그명을 문자열 tag로 전달해 해당 태그들의 NodeList 객체를 반환한다.
+                                                  NodeList 객체는 배열 객체와 같은 방법으로 사용할 수 있다.
+           2) Document.getElementByById(id) : id 속성이 같은 유일 노드 객체의 참조를 반환한다.
+           3) HTMLDocument.getElementsByName(name) : name 속성이 같은 요소들의 HTMLCollection 객체를 반환한다.
+
+        3. API용도 - 문서 수정하기
+           1) CharacterData.data : data 프로퍼티에 문자열을 제공해 텍스트 노드의 텍스트를 변경할 수 있다.
+           2) Node.appendChild() : 자식 노드 객체를 추가한다.
+           3) Node.removeChild() : 자식 노드 객체를 제거한다.
+
+        4. API용도 - 문서에 새로운 내용 추가하기
+           1) Document.createElement() : 새로운 Element 객체를 생성한다.
+           2) Document.createTextNode() : 새로운 TextNode 객체를 생성한다.
+           3) Node.appendChild() : 자식노드 객체를 추가한다.
+           4) Node.insertBefore() : 노드 객체를 앞에 추가한다.
+           5) Node.replaceChild() : 자식노드 객체를 교체한다.
+           6) Node.innerHTML : DOM 표준은 아니나 사실상의 표준 프로퍼티인 innerHTML에 HTML 텍스트 문자열을 기술하면 간단히 새로운 
+              내용을 추가할 수 있다.
+
+
+      # 이벤트와 이벤트 핸들러(아래 표 참고↓)
+| 이벤트 | 이벤트핸들러 프로퍼티 | 발생시점 |  대상요소 |
+| ---------- | :--------- | :----------: | ----------: |
+| abort | onabort | 이미지 로딩이 중단되었을 때 | img |
+| load | onload | 문서, 이미지 로딩이 완료되었을 때 | body, img |
+| unload | onunload | 다른 페이지로 이동할 때 | body |
+| click | onclick | 마우스로 클릭할 때 | - |
+| dbclick | ondbclick | 마우스로 더블클릭할 때 | - |
+| mousedown | onmousedown | 마우스버튼을 눌렀을 때 | - |
+| mouseup | onmouseup | 마우스버튼을 놓았을 때 | - |
+| mousemove | onmousemove | 마우스의 포인터를 이동하였을 때 | - |
+| mouseout | onmouseout | 요소로부터 마우스가 벗어날 때 | - |
+| mouseover | onmouseover | 요소 안으로 마우스 포인터가 들어왔을 때 | - |
+| contextmenu | oncontextmenu | 컨텍스트 메뉴가 표시되기 전 | body |
+| keypress | onkeypress | 키를 눌렀을 때 | form 요소, body |
+| keydown | onkeydown | 키를 누르고 있을 때 | form 요소, body |
+| keyup | onkeyup | 키를 떼었을 때 | form 요소, body |
+| change | onchange | 요소의 내용이 변경되었을 때 | input(text), select, textarea |
+| reset | onreset | reset 버튼이 눌렸을 때 | form |
+| submit | onsubmit | submit 버튼이 눌렸을 때 (form 내용을 전송하지 않으려면 false를 반환한다.) | form |
+| blur | onblur | 요소가 포커스를 잃었을 때 | button, input, label, select, textarea, body |
+| focus | onfocus | 요소가 포커스를 얻었을 때 |  button, input, label, select, textarea, body |
+| resize | onresize | 요소의 사이즈가 변경되었을 때 | body |
+| scroll | onscroll | 스크롤할 때 | body |
+
+
+      # 이벤트 핸들러 등록과 load 이벤트
+        1. 클라이언트 스크립트에서는 이벤트 처리를 위해 HTML 태그 내에 on 이벤트 속성값으로, 자바스크립트 코드나 이벤트 핸들러 함수 
+           호출과 같은 코드를 삽입할 수 있다.
+           -> 이런 방식은 레이아웃을 담당하는 HTML 코드와 자바스크립트 코드가 뒤섞여 있기 때문에 가독성이 떨어지고, 유지보수가 힘들 
+              다. (사용하지 않는 것이 좋다.)
+        2. HTML 문서가 파싱되고 외부 컨텐츠 로딩이 완료되면 웹 브라우저에서는 load 이벤트가 발생한다.
+           -> 이 때 이벤트의 핸들러로 등록된 함수가 실행된다.
+        3. load 이벤트 핸들러 함수를 자바스크립트 프로그램의 진입점으로 활용해 HTML 요소에 대한 이벤트 핸들러 등록을 하는 초기화 작 
+           업을 수행할 수 있다.
+           -> HTML 코드와의 분리가 용이하다.
+
+
+      # 이벤트 핸들러 등록과 load 이벤트
+        1. function 이벤트핸들러함수() {
+               이벤트 발생 시 수행할 문장들
+           }
+
+           window.onload = function() {
+               var htmlElement = document.getElementById('id');
+
+               htmlElement.이벤트핸들러프로퍼티명 = function() {
+                   이벤트 발생 시 수행할 문장들 };
+               또는
+               htmlElement.이벤트핸들러프로퍼티명 = 함수명;
+               };
+           }
+
+
+
+
+      # 2. function 이벤트 핸들러함수() {
+             이벤트 발생 시 수행할 문장들
+           }
+
+           function 초기화함수() {
+               var htmlElement = document.getElementById('id값');
+
+               htmlElement.이벤트핸들러프로퍼티명 = function() {이벤트 발생 시 수행할 문장들};
+               또는
+               htmlElement.이벤트핸들러프로퍼티명 = 이벤트핸들러함수명;
+           }
+
+           winddow.onload = 초기화함수명;
+
+
+      # DOM 이벤트 핸들링
+        1. DOM 레벨 2의 이벤트 리스너는 한 개의 HTML 요소에서 복수의 이벤트와 연관을 맺을 수 있도록 하는 기능을 제공하며, 설정했더 이벤트 리스너를 쉽게 제거할 수도 있다.
+           -> 앞의 이벤트 핸들링 방식은 클라이언트측 자바스크립트에서 사용된 방식인데, 한 개의 HTML 요소에 둘 이상의 이벤트 처리가 되지 않는다는 문제점이 있다.
+        2. 이벤트 리스너와 관련된 DOM API가 브라우저 호환성 문제가 있다.
+           -> 이벤트 리스너를 사용하는 경우에는 크로스 브라우징을 고려한 코드를 작성해야 한다.
+              (MS의 인터넷 익스플로러도 버전 9부터는 DOM 레벨 2 이벤트 모델 표준을 따르고 있다.)
+           ex) var htmlElement = document.getElementById('id값');
+               
+               // FireFox, Chrome과 같은 비 IE 웹브라우저의 경우
+               htmlElement.addEventListener(이벤트명, 이벤트핸들러함수명, false);
+               -> 세 번째 매개변수 : 캡처 단계에서만 이벤트를 호출할지를 결정한다. defaul값 false
+
+               // IE 웹 브라우저의 경우
+               htmlElement.attachEvent(이벤트핸들러프로퍼티명, 이벤트핸들러함수명);
+               -> 이벤트핸들러프로퍼티명 : 'on' + 이벤트핸들러함수명
+
+               // FireFox, Chrome과 같은 비 IE 웹브라우저의 경우
+               htmlElement.removeEventListener(이벤트명, 이벤트핸들러함수명, false);
+
+               // IE 웹 브라우저의 경우
+               htmlElement.detachEvent(이벤트핸들러프로퍼티명, 이벤트핸들러함수명);
+
+
+      # DOM 이벤트 전파
+        이벤트 흐름 단계     개요
+        캡처 단계            웹 브라우저에서 이벤트가 발생하고, 문서의 최상위 객체인 Document 객체에서 이벤트가 발생한 타겟 객체의 상위 객체까지 이벤트가 전파되는 단계이다.
+        타겟 단계            이벤트가 발생한 객체로 전파되는 단계이다.
+        버블링 단계          타겟 객체의 상위 객체어서 다시 최상위 객체인 Document 객체까지 전파되는 단계이다.
+
+
+      # 웹브라우저별 이벤트 핸들링 모델
+        비교 항목                      
+        1. 이벤트리스너 등록
+           1) 비 IE (FireFox, Chrome 등) : addEventListener()
+           2) IE : attachEvent()
+           ex) function addListener(el, ev, handler) {
+                 if (el.addEventListener) {
+                     el.addEventListener(ev, handler, false);
+                 } else {
+                     el.attachEvent('on' + ev, handler);
+                 }
+               }
+
+        2. 에빈트리스너 제거
+           1) 비 IE : removeEventListener()
+           2) IE : detachEvent()
+           ex) function removeListener(el, ev, handler) {
+                 if (el.removeEventListener) {
+                     el.removeEventListener(ev, handler, false);
+                 } else {
+                     el.detachEvent('on' + ev, handler);
+                 }
+               }
+
+        3. 이벤트 발생원 참조
+           1) 비 IE : e.target
+           2) IE : window.event.srcElement
+           ex) function getElementSource(e) {
+                 if (e.target) {
+                     return e.target;
+                 } else {
+                     return window.event.srcElement;
+                 }
+               }
+
+        4. 마우스 왼쪽 버튼
+           1) 비 IE : e.button의 값이 0
+           2) IE : window.event.button의 값이 1
+        5. 마우스 가운데 버튼
+           1) 비 IE : e.button의 값이 1
+           2) IE : window.event.button의 값이 4
+        6. 마우스 오른쪽 버튼
+           1) 비 IE : e.button의 값이 2
+           2) IE : window.event.button의 값이 2
+           ex) function getButtonType(e) {
+                 if (e.target) {
+                     switch (e.button) {
+                         case 0:
+                           return '왼쪽 버튼';
+                         case 1:
+                           return '가운데 버튼';
+                         case 2:
+                           return '오른쪽 버튼';
+                     }
+                 } else {
+                     switch (window.event.button) {
+                         case 1:
+                           return '왼쪽 버튼';
+                         case 4:
+                           return '가운데 버튼';
+                         case 2:
+                           return '오른쪽 버튼';
+                     }
+                 }
+               }
+
+        7. 이벤트버블링 억제
+           1) 비 IE : e.stopPropagation()
+           2) IE : window.event.cancelBubble = ture
+           ex) function cancelBubble(e) {
+                 if (e.stopPropagation) {
+                   e.stopPropagation();
+                 } else {
+                     window.event.cancelBubble = true;
+                 }
+               }
+        
+        8. 이벤트디폴트동작 억제
+           1) 비 IE : e.preventDefault()
+           2) IE : window.event.returnValue = false
+           ex) function cancelEvent(e) {
+                 if (e.preventDefault) {
+                     e.preventDefault();
+                 } else {
+                     window.event.returnValue = false;
+                 }
+               }
+
+
 --------------------------------------------------------------------------------------------------------------------------      
 
 
