@@ -52,6 +52,86 @@
               전과 후를 분리해 처리할 수 있다.
 
 
+      # 셀렉터
+        1. jQuery의 셀렉터(selector)는 문서 내의 노드를 쉽게 식별하고 참조하기 위해 사용하는 기술로 CSS 셀렉터와 동일하다.
+        2. jQuery가 자체적으로 제공하는 필터도 있다.
+
+
+      # HTML 요소 접근과 jQuery 객체화
+        - jQuery에서는 $() 함수의 매개변수 값으로 셀렉터를 전달하면 셀렉터를 해석해 DOM에서 노드를 찾아 jQuery 객체로 변환해서 반 
+          환한다.
+          -> 이 때 사용하는 셀렉터의 종류는 기본 셀렉터, 계층 셀렉터, 속성 셀렉터, 필터 셀렉터가 있다.
+        
+        1. 기본 셀렉터
+           1) * : 모든 요소를 선택
+           2) #id : id 값을 가진 요소를 선택
+           3) .class : class 속성 값을 가진 요소를 선택
+           4) element : 요소를 선택
+           5) selector1, selector2, selector3 : 복수의 셀렉터 중 일치하는 것을 선택
+           ex) $('*')
+               $('h3')
+               $('.content')
+               $('#message')
+               $('div, .header, #menu')
+
+        2. 계층 셀렉터
+           1) ancestor descendant : ancestor 요소의 모든 자손 요소 descendant를 선택한다.
+           2) parent > child : parent 요소 자식 요소를 선택한다.
+           3) prev + next : prev 요소 다음의 형제 요소 next를 선택한다.
+           4) prev ~ siblings : prev 요소 다음의 형제 요소들 siblings를 선택한다.
+           ex) $('div#lectures li') : id가 lectures의 div의 자손 li 태그들을 찾는다. (스페이스바 : 자손)
+               $('div > p') : div 밑의 자식 p를 찾는다. ( > : 자식)
+               -> 자식은 부모 관계처럼 바로 밑의 직접적인 자식만 의미하고, 자손은 자식의 자식들도 포함시킨다.
+               $('#first + li') : id가 first인 여러 li 태그 중 다음 형제를 찾는다.
+               -> 다음 형제인 id가 second인 li태그를 찾는다.
+               $('#second ~ li') : id가 second인 다음 형제들을 찾는다.
+
+        3. 속성 셀렉터
+           1) [attr] : attr 속성을 가지는 요소를 선택
+           2) [attr = value] : attr 속성 값이 value인 요소를 선택
+           3) [attr != value] : attr 속성 값이 value가 아닌 요소를 선택
+           4) [attr ^= value] : attr 속성 값이 value로 시작하는 요소를 선택
+           5) [attr $= value] : attr 속성 값이 value로 끝나는 요소를 선택
+           6) [attr *= value] : attr 속성 값에 value를 포함하는 요소를 선택
+           7) [selector1][selector2][selector3] : 셀렉터에 일치하는 속성을 가지고 있는 요소를 선택
+           ex) $('div#lectures li[href='#lec03']') : id가 lectures인 div태그의 자손들 li 가운데 href 속성이 #lec03인 요소를 찾 
+                                                     는다.
+               $('div#reference li[href^='http://']') : id가 reference인 div태그의 자손들 li 가운데 href 속성이 http://로 시 
+                                                        작하는 요소를 찾는다.
+               $('[src][alt]') : src와 alt 속성이 들어가 있는 요소를 찾는다.
+
+        4. 필터 셀렉터
+           1) :animated : show, hide, slideUp, slideDown 등의 명령으로 현재 애니메이션 중인 요소를 선택
+           2) :first : 첫 번째 요소를 선택
+           3) :last : 마지막 요소를 선택
+           4) :not(selector) : selector에 의해 선택된 요소들 이외의 것을 선택
+           5) :even : 짝수번째의 요소를 선택
+           6) :odd : 홀수번째 요소를 선택
+           7) :eq(index) : index와 같은 index의 요소를 선택
+           8) :gt(index) : index보다 큰 index의 요소를 선택
+           9) :lt(index) : index보다 작은 index의 요소를 선택
+           10) :header : h1, h2, ... 요소를 선택
+           11) :contains(text) : text 문자열을 내용으로 가지고 있는 요소를 선택
+           12) :empty : 요소에 텍스트가 없을 경우 요소를 선택
+           13) :parent : :empty와 반대로 요소에 텍스트가 있을 경우 선택
+           14) :has(selector) : selector에 일치하는 자손 요소를 가지고 있는 요소를 선택
+           15) :hidden : 보이지 않는 요소를 선택
+           16) :visible : 보이는 요소를 선택
+           17) :nth-child(index) : index번째 자식 요소를 선택
+               -> index는 1부터 시작함에 주의한다.
+           18) :nth-child(even | odd) : 짝수 or 홀수번째 자식요소를 선택
+           19) :nth-child(Nn) : N의 배수번째 자식 요소를 선택
+               ex) :nth-child(2n), :nth-child(2n+1)
+           20) :first-child : 첫 번째 자식 요소를 선택
+           21) :last-child : 마지막 자식 요소를 선택
+           22) :only-child : 자식 노드가 하나인 요소를 선택
+           23) :hidden : 숨겨진 입력 요소를 선택
+           24) :enabled : 사용 가능 상태에 있는 요소를 선택
+           25) :disabled : 사용 불가능 상태에 있는 요소를 선택
+           26) :checked : 체크 상태에 있는 요소를 선택
+           27) :selected : 선택 상태에 있는 요소를 선택
+
+
 --------------------------------------------------------------------------------------------------------------------------
 
 
