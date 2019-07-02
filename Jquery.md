@@ -260,6 +260,124 @@
             });
 
 
+      # 기본 효과
+        1. HTML 요소를 보이거나 감추는 기능이다.
+        2. hide() 메소드는 요소에 대해 display:none을 적용하고, show()는 display:block 또는 display:inline을 적용한다.
+           -> hide(), show(), toggle() 메소드를 사용하면 요소의 display 속성값을 jQuery 데이터 캐시에 저장해 두기 때문에 복원 시 
+              display 설정을 이전 값으로 돌려준다.
+        3. hide() 메소드는 요소가 사라지는 애니메이션 효과를 주기 위해 사용한다.
+
+           ex) - hide() 메소드 : 요소가 사라지는 애니메이션 효과를 주기 위해 사용한다.
+                 .hide()
+                 .hide(duration [, callback])
+                 .hide(duration [, easing][, callback])
+                 -> 1) duration : 애니메이션이 실행되는 시간 (1/1000초 단위)을 설정하는 문자열 또는 숫자 값이다.
+                                  -> 'slow'(200), 'normal'(400), 'fast'(600) 문자열을 사용할 수 있다.
+                    2) callback : 애니메이션이 끝났을 때 호출되는 함수이다.
+                    3) easing : 트랜지션에 사용하는 easing 함수이름의 문자열이다.
+                                -> easing 함수는 플러그인이기 때문에 관련 라이브러리 파일이 필요하다.
+
+               - show() 메소드 : 요소가 나타나는 애니메이션 효과를 주기 위해 사용한다.
+                 .show()
+                 .show(duration [, callback])
+                 .show(duration [, easing][, callback])
+                 -> 1) duration : 애니메이션이 실행되는 시간 (1/1000초 단위)을 설정하는 문자열 또는 숫자 값이다.
+                                  -> 'slow'(200), 'normal'(400), 'fast'(600) 문자열을 사용할 수 있다.
+                    2) callback : 애니메이션이 끝났을 때 호출되는 함수이다.
+                    3) easing : 트랜지션에 사용하는 easing 함수이름의 문자열이다.
+                                -> easing 함수는 플러그인이기 때문에 관련 라이브러리 파일이 필요하다.
+
+               - toggle() 메소드 : show()와 hide()를 번갈아 실행시켜 애니메잉션 효과를 주기 위해 사용한다.
+                 .toggle(duration [, callback])
+                 .toggle(duration [, easing][, callback])
+                 .toggle(showOrHide)
+                 -> 1) duration : 애니메이션이 실행되는 시간 (1/1000초 단위)을 설정하는 문자열 또는 숫자 값이다.
+                                  -> 'slow'(200), 'normal'(400), 'fast'(600) 문자열을 사용할 수 있다.
+                    2) callback : 애니메이션이 끝났을 때 호출되는 함수이다.
+                    3) easing : 트랜지션에 사용하는 easing 함수이름의 문자열이다.
+                                -> easing 함수는 플러그인이기 때문에 관련 라이브러리 파일이 필요하다.
+                    4) showOrHide : 요소를 나타낼 것인지(true), 숨길 것인지(false) 알려주는 불리언 값이다.
+
+        
+      # 페이딩
+        - HTML 요소의 불투명도(opacity)를 조절하는 기능으로 fadeIn(), fadeOut(), fadeToggle(), fadeTo() 메소드를 사용해 요소를 
+          점점 밝게 또는 점점 프리게 보이도록 조절한다.
+        
+        ex) 1) fadeIn() 메소드 : 요소가 display:none일 경우 display:block 또는 display:inline으로 복원하고, opacity를 0에서 1 
+               로 변경하여 서서히 나타나는 애니메이션 효과를 주기 위해 사용한다.
+               .fadeIn(duration [, callback])
+               .fadeIn([duration] [, easing] [, callback])
+               -> 1) duration : 애니메이션이 실행되는 시간 (1/1000초 단위)을 설정하는 문자열 또는 숫자 값이다.
+                                -> 'slow'(200), 'normal'(400), 'fast'(600) 문자열을 사용할 수 있다.
+                  2) callback : 애니메이션이 끝났을 때 호출되는 함수이다.
+                  3) easing : 트랜지션에 사용하는 easing 함수이름의 문자열이다.
+                              -> easing 함수는 플러그인이기 때문에 관련 라이브러리 파일이 필요하다.
+
+            2) fadeOut() 메소드 : opacity를 1에서 0으로 변경하고, 모두 사라지면 display:none으로 변경해 서서히 사라지는 애니메이 
+               션 효과를 주기 위해 사용한다.
+               .fadeOut(duration [, callback])
+               .fadeOut([duration] [, easing] [, callback])
+               -> 1) duration : 애니메이션이 실행되는 시간 (1/1000초 단위)을 설정하는 문자열 또는 숫자 값이다.
+                                -> 'slow'(200), 'normal'(400), 'fast'(600) 문자열을 사용할 수 있다.
+                  2) callback : 애니메이션이 끝났을 때 호출되는 함수이다.
+                  3) easing : 트랜지션에 사용하는 easing 함수이름의 문자열이다.
+                              -> easing 함수는 플러그인이기 때문에 관련 라이브러리 파일이 필요하다.
+
+            3) fadeToggle() 메소드 : fadeIn()과 fadeOut()를 번갈아 실행시켜 애니메이션 효과를 주기 위해 사용한다.
+               .fadeToggle([duration] [, easing] [, callback])
+               -> 1) duration : 애니메이션이 실행되는 시간 (1/1000초 단위)을 설정하는 문자열 또는 숫자 값이다.
+                                -> 'slow'(200), 'normal'(400), 'fast'(600) 문자열을 사용할 수 있다.
+                  2) callback : 애니메이션이 끝났을 때 호출되는 함수이다.
+                  3) easing : 트랜지션에 사용하는 easing 함수이름의 문자열이다.
+                              -> easing 함수는 플러그인이기 때문에 관련 라이브러리 파일이 필요하다.
+
+            4) fadeTo() 메소드 : 0 ~ 1 사이의 값을 가진 불투명도(opacity)를 지정하여 서서히 사라지거나 나타나는 애니메잉션 효과를 
+               주기 위해 사용한다.
+               .fadeTo(duration, opacity [, callback])
+               .fadeTo(duration, opacity [, easing] [, callback])
+               -> 1) duration : 애니메이션이 실행되는 시간 (1/1000초 단위)을 설정하는 문자열 또는 숫자 값이다.
+                                -> 'slow'(200), 'normal'(400), 'fast'(600) 문자열을 사용할 수 있다.
+                  2) opacity : 0 ~ 1 사이의 불투명도를 나타내는 숫자 값이다.
+                  3) callback : 애니메이션이 끝났을 때 호출되는 함수이다.
+                  4) easing : 트랜지션에 사용하는 easing 함수이름의 문자열이다.
+                              -> easing 함수는 플러그인이기 때문에 관련 라이브러리 파일이 필요하다.
+
+
+      # 슬라이딩
+        1. HTML 요소의 높이를 조절하여 접었다 폈다(collapsible) 할 수 있는 기능이다.
+        2. slideDown(), slideUp(), slideToggle() 메소드를 이용해 아코디언(accordian) 혹은 네비게이션 등에 많이 사용한다.
+        3. 이미지를 사용할 경우엔 반드시 블록 요소에 감싸서 블록 요소에 슬라이딩 효과를 주어야 애니메이션 진행 과정에서 픽셀 깨짐 현 
+           상들이 발생하지 않는다.
+
+        ex) 1) slideDown() 메소드 : 요소의 높이를 0에서 원래 값으로 변경하면서 펼치는 애니메이션 효과를 주기 위해 사용한다.
+               .slideDown([duration] [, callback])
+               .slideDown([duration] [, easing] [, callback])
+               -> 1) duration : 애니메이션이 실행되는 시간 (1/1000초 단위)을 설정하는 문자열 또는 숫자 값이다.
+                                -> 'slow'(200), 'normal'(400), 'fast'(600) 문자열을 사용할 수 있다.
+                  2) callback : 애니메이션이 끝났을 때 호출되는 함수이다.
+                  3) easing : 트랜지션에 사용하는 easing 함수이름의 문자열이다.
+                              -> easing 함수는 플러그인이기 때문에 관련 라이브러리 파일이 필요하다.
+
+            2) slideUp 메소드 : 요소의 높이를 현재 높이에서 0으로 변경하면서 접히는 애니메이션 효과를 주기 위해 사용한다.
+                                -> slideUp() 메소드가 수행을 완료하면 요소는 display:none 상태가 된다.
+               .slideUp([duration] [, callback])
+               .slideUp([duration] [, easing] [, callback])
+               -> 1) duration : 애니메이션이 실행되는 시간 (1/1000초 단위)을 설정하는 문자열 또는 숫자 값이다.
+                                -> 'slow'(200), 'normal'(400), 'fast'(600) 문자열을 사용할 수 있다.
+                  2) callback : 애니메이션이 끝났을 때 호출되는 함수이다.
+                  3) easing : 트랜지션에 사용하는 easing 함수이름의 문자열이다.
+                              -> easing 함수는 플러그인이기 때문에 관련 라이브러리 파일이 필요하다.
+                
+            3) slideToggle() 메소드 : slideUp()과 slideDown()을 번갈아 실행시켜 애니메이션 효과를 주기 위해 사용한다.
+               .slideToggle([duration] [, callback])
+               .slideToggle([duration] [, easing] [, callback])
+               -> 1) duration : 애니메이션이 실행되는 시간 (1/1000초 단위)을 설정하는 문자열 또는 숫자 값이다.
+                                -> 'slow'(200), 'normal'(400), 'fast'(600) 문자열을 사용할 수 있다.
+                  2) callback : 애니메이션이 끝났을 때 호출되는 함수이다.
+                  3) easing : 트랜지션에 사용하는 easing 함수이름의 문자열이다.
+                              -> easing 함수는 플러그인이기 때문에 관련 라이브러리 파일이 필요하다.
+
+
 --------------------------------------------------------------------------------------------------------------------------
 
 
