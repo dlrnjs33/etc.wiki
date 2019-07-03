@@ -2,7 +2,7 @@
 * ### [Java](https://github.com/dlrnjs33/etc/wiki/Java)
 * ### [Mybatis](https://github.com/dlrnjs33/etc/wiki/Mybatis)
 * ### [JavaScript](https://github.com/dlrnjs33/etc/wiki/JavaScript)
-* ### [Jquery](https://github.com/dlrnjs33/etc/wiki/Jquery)
+* ### [jQuery](https://github.com/dlrnjs33/etc/wiki/jQuery)
 * ### [기타용어](https://github.com/dlrnjs33/etc/wiki/기타용어)
 * ### [Git,SoureTree](https://github.com/dlrnjs33/etc/wiki/Git,SoureTree)
 * ### [PostgreSQL](https://github.com/dlrnjs33/etc/wiki/PostgreSQL)
