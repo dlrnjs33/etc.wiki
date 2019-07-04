@@ -594,6 +594,153 @@
         3. 테마롤러 온라인 도구 : http://themeroller.jquerymobile.com/
 
 
+      # mobileinit 이벤트
+        1. jQuery Mobile이 구동되면 document 객체에서 mobileinit 이벤트가 트리거 된다.
+           -> on() 메소드에서 이 mobileinit 이벤트에 대한 이벤트 핸들러를 등록하면 jQuery Mobile 환경설정에 대한 사용자 초기화가 
+              가능하다.
+        ex) $(document).on("mobileinit", function(event) {
+              // 사용자 정의 환경 설정 초기화를 실행합니다.
+            });
+
+        2. 스크립트는 mobileinit 이벤트가 jQuery Mobile 라이브러리 로딩시 발생한다.
+           -> jQuery 라이브러리 참조 구문과 jQuery Mobile 라이브러리 참조 구문 사이에 위치시킨다.
+           ex) <script src="js/jquery-1.11.1.js"></script>
+               <script src="js/custom-scripting.js"></script>
+               <script src="js/jquery.mobile-1.4.2.js"></script>
+
+        3. mobileinit 이벤트는 페이지 컨테이너 단위의 초기화가 아닌 전체 웹 앱의 초기화를 의미하며 앱이 최초 구동시 한 번 발생하는 
+           이벤트이다.
+
+
+      # 기본환경 설정
+        1. jQuery Mobile의 기본 환경설정은 mobileinit 이벤트 발생시 이벤트 핸들러에서 $.extend 메소드로 $.mobile 객체를 확장해 
+           기본설정을 변경 가능하다 
+           ex) $(document).on("mobileinit", function() {
+                 $.extend( $.mobile, {
+                     foo : bar
+                 });
+               });
+
+               또는
+
+               $(document).on("mobileinit", function() {
+                   $.mobile.foo = bar;
+               });
+
+        2. 설정 프로퍼티
+           - activeBtnClass
+             1) 기본값 : “ui-btn-active”
+             2) 활성화된 버튼에 사용되는 CSS 클래스이다
+           - activePageClass
+             1) 기본값 : “ui-page-active”
+             2) 현재 페이지에 대한 CSS 클래스이다.
+           - ajaxEnabled
+             1) 기본값 : true
+             2) Ajax 방식의 페이지 전환을 사용할지에 대한 설정이다.
+           - allowCrossDomainPages
+             1) 기본값 : false
+             2) 기존의 페이지 전환 방식을 도메인간에서도 사용할지에 대한 설정이다.
+                -> 폰 갭을 사용하면 true로 설정해야 한다.
+           - autoInitializePage
+             1) 기본값 : true
+             2) DOM이 준비되면 $.mobile.initialize() 메소드를 자동으로 호출할지에 대한 설정이다.
+           - defaultDialogTransition
+             1) 기본값 : 'pop'
+             2)  ‘pop’ 다이얼로그 화면전환 기본설정이다.
+           - defaultPageTransition
+             1) 기본값 : ‘fade’
+             2) 페이지 전환 기본설정이다.
+           - ns
+             1) 기본값 : “”
+             2) data- 속성에 사용되는 네임스페이스이다.
+                -> “myns-”로 지정하면 data- 속성이 모두 data-myns- 속성으로 바뀌고, 이 프로퍼티를 변경하면 테마 CSS 변경이 필요하 
+                   다.
+           - pageLoadErrorMessage
+             1) 기본값 : “Error Loading Page”
+             2) Ajax를 통해 페이지 로딩이 실패할 때 보여줄 텍스트이다.
+           - pageLoadErrorMessageTheme
+             1) 기본값 : “e”
+             2) 에러 메시지박스가 사용하는 테마이다.
+           - transitionFallbacks.[transition]
+             1) “fade”
+             2) 특정 화면 전환의 3D 변환을 지원하지 않는 브라우저에 대한 대체 화면 전환이다.
+
+
+      # 페이지 초기화 이벤트 (pagebeforecreate, pagecreate, pageinit)
+        1. jQuery Mobile은 페이지의 태그들과 관련된 플러그인들을 자동 초기화한다.
+        2. 페이지 플러그인에 의해 제어되는 자동 초기화는 실제 자동 초기화 전과 후에 이벤트를 디스패치(event dispatch)한다.
+           -> 이 때 사전 초기화와 사후 초기화를 통해 페이지를 조작할 수 있다.
+        3. 이 이벤트는 매번 페이지가 나타나고 사라질 때마다 발생하는 페이지 전환 이벤트와 달리 페이지 당 한 번만 발생한다는 점에 주 
+           의한다.
+        4. jQuery Mobile에서는 페이지를 직접 로딩하든 Ajax를 이용한 페이지 로딩이든 간에 상관없이 작동하는 pageinit 이벤트를 
+           ready 이벤트 대신 사용할 것을 권장한다.
+        5. pagebeforecreate -> pagecreate -> pageinit
+           ex) $( '#aboutPage' ).on( 'pagebeforecreate',function(event) {
+                   // 위젯이 자동 초기화(auto-initialization)되기전 이 페이지를 여기서 조작한다.
+               });
+
+               $( '#aboutPage' ).on( 'pagecreate',function(event) {
+                   // 페이지가 DOM에 생성되었을 때 pagecreate 이벤트가 발생하며 커스텀 위젯을 만드는 작업 등을 여기서 한다.
+               });
+
+               $( '#aboutPage' ).on( 'pageinit',function(event) {
+                   // 페이지에서 필요한 초기화 작업를 여기서 조작한다.
+               });
+
+
+      # 페이지 변경 이벤트 (pagebeforechange, pagechange, pagechangefailed)
+        1. 페이지 간의 네비게이션은 $.mobile.changePage() 메소드 호출을 통해 일어난다.
+        2. 이 메소드는 우리가 이동하고자 하는 페이지가 DOM에 로드되고 추가된 후, 현재 페이지와 다음 페이지 사이의 페이지 전환 애니 
+           메이션이 시작되도록 하는 것을 담당한다.
+        3. 이 과정에서 changePage() 메소드는 두 개의 이벤트를 발생 시키는데, pagebeforechange 이벤트가 먼저 발생하고, 변경 요청의 
+           성공 여부에 따라 pagechange 이벤트 혹은 pagechangefailed 이벤트가 발생한다.
+        4. pagebeforechange -> pagechange(성공 시)
+                            -> pagechangefailed(실패 시)
+
+
+      # 페이지 전환 이벤트 (pagebeforeshow, pagebeforehide, pageshow, pagehide)
+        1. 페이지 전환 이벤트는 현재 페이지를 새 페이지로의 변경을 애니메이션 처리하는데 사용한다.
+        2. 페이지 전환 이벤트는 페이지가 나타나거나 사라지기 전후에 발생한다.
+        3. pagebeforehide -> pagebeforeshow -> pagehide -> pageshow
+
+
+      # 페이지 로드 이벤트 (pagebeforeload, pageload, pageloadfailed)
+        1. 외부 페이지가 DOM으로 로드될 때 발생하는 이벤트이다.
+        2. 가장 먼저 pagebeforeload 이벤트가 발생하고, 다음으로 pageload나 pageloadfailed 이벤트가 발생한다.
+        3. pagebeforeload -> pageload -> pageloadfailed
+
+
+      # tap, taphold
+        1. tap 이벤트는 터치 발생 후 트리거되는 이벤트이고 taphold는 터치를 계속 유지하면 트리거되는 이벤트이다.
+        2. taphold 이벤트 발생을 위한 유지시간은 $.event.special.tap.tapholdThreshold 프로퍼티에 설정한다.
+        3. 기본값은 750(ms)이다.
+
+
+      # swipe, swipeleft, swiperight 이벤트
+        1. 1초 안에 수평 30픽셀 이상, 수직 75픽셀 이하 드래그가 발생하면 swipe 이벤트가 발생한다.
+        2. 모든 swipe 이벤트는 조건을 만족할 때 발생하게 되며, 설정 프로퍼티를 통해 변경이 가능하다.
+        3. swipeleft 이벤트는 왼쪽으로 움직이는 스와이프 이벤트가 발생했을때 트리거된다.
+        4. swiperight 이벤트는 오른쪽으로 움직이는 스와이프 이벤트가 발생했을때 트리거된다.
+        5. 설정프로퍼티
+           - $.event.special.swipe.scrollSuppressionThredshold
+             1) 기본값 : 10px
+             2) 수평 이동이 이 이상이면 스크롤이 일어나지 않도록 한다.
+           - $.event.special.swipe.durationThredshold
+             1) 기본값 : 1000ms
+             2) 스와이프 이동 최대 시간이다.
+           - $.event.special.swipe.horizontalDistanceThredshold
+             1) 기본값 : 30px
+             2) 스와이프 수평이동의 최소값이다.
+           - $.event.special.swipe.verticalDistanceThredshold 
+             1) 기본값 : 75px
+             2) 스와이프 수직이동의 최대값이다.
+
+
+      # orientationchange 이벤트
+        1. 디바이스가 수직 혹은 수평으로 방향을 바꾸면 orientationchange 이벤트가 발생한다.
+        2. 이벤트가 발생할 때 window 객체의 orientation 프로퍼티 값을 이용하면 세부 제어가 가능하다.
+
+
 --------------------------------------------------------------------------------------------------------------------------
 
 
