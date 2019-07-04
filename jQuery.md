@@ -741,6 +741,119 @@
         2. 이벤트가 발생할 때 window 객체의 orientation 프로퍼티 값을 이용하면 세부 제어가 가능하다.
 
 
+      # $.mobile.changePage()
+        1. 페이지 간의 네비게이션은 $.mobile.changePage() 메소드 호출을 통해 일어난다.
+        2. 이 메소드는 우리가 이동하고자 하는 페이지가 DOM에 로드되고 추가된 후, 현재 페이지와 다음 페이지 사이의 페이지 전환 애니 
+           메이션이 시작되도록 하는 것을 담당한다.
+        3. 프로퍼티
+           - allowSamePageTransition
+             1) 타입 : boolean
+             2) 기본값 : false
+             3) 동일한 현재 페이지에 대한 요청에 페이지 전환 적용
+           - changeHash
+             1) 타입 : boolean
+             2) 기본값 : true
+             3) 로케이션 바의 해시를 갱신할 지 여부
+           - data
+             1) 타입 : object, string
+             2) 기본값 : undefined
+             3) Ajax 페이지 요청을 통해 전달할 데이터
+           - dataUrl
+             1) 타입 : string
+             2) 기본값 : undefined
+             3) changePage() 완료 시 로케이션을 갱신할 때 사용할 URL
+           - pageContainer
+             1) 타입 : jQuery collection
+             2) 기본값 : $.mobile.pageContainer
+             3) 페이지를 포함하는 요소
+           - reloadPage
+             1) 타입 : boolean
+             2) 기본값 : false
+             3) 강제로 페이지를 리로드
+           - reverse
+             1) 타입 : boolean
+             2) 기본값 : false
+             3) 페이지가 나타날 때의 방향
+           - role
+             1) 타입 : string
+             2) 기본값 : undefined
+             3) 페이지를 나타낼 때 사용하는 data-role의 기본값
+           - showLoadMsg
+             1) 타입 : boolean
+             2) 기본값 : true
+             3) 외부 페이지 로딩 시 로딩 메시지 표시 여부
+           - transition
+             1) 타입 : string
+             2) 기본값 : $.mobile.defaultPageTransition
+             3) 페이지를 나타낼 때의 기본 전환 애니메이션
+           - type
+             1) 타입 : string
+             2) 기본값 : "get"
+             3) 페이지 요청 메소드 (get/post)
+
+
+      # $.mobile.loadPage()
+        1. 외부 페이지를 로딩해 DOM에 추가하는 역할을 담당한다.
+        2. changePage()가 내부적으로 호출하는 이 메소드는 첫 번째 인자로 전달된 URL에 해당하는 페이지를 백그라운드에서 로딩한다.
+           -> 현재 페이지에 영향을 주지는 않는다.
+        3. 두 번째 인자로 프로퍼티를 이용해 객체 리터럴을 전달한다.
+        4. 프로퍼티
+           - data
+             1) 타입 : object, string
+             2) 기본값 : undefined
+             3) Ajax 페이지 요청을 통해 전달된 데이터
+           - loadMsgDelay
+             1) 타입 : number
+             2) 기본값 : 50
+             3) 로딩 메시지가 나타나기 전의 지연 시간(ms)
+           - pageContainer
+             1) 타입 : jQuery collection
+             2) 기본값 : $.mobile.pageContainer
+             3) 로드된 후 페이지를 포함하는 요소
+           - reloadPage
+             1) 타입 : boolean
+             2) 기본값 : false
+             3) 강제로 페이지를 리로드
+           - role
+             1) 타입 : string
+             2) 기본값 : undefined
+             3) 페이지를 나타낼 때 사용하는 data-role의 기본값
+           - showLoadMsg
+             1) 타입 : boolean
+             2) 기본값 : false
+             3) 외부 페이지 로딩 시 로딩 메시지 표시 여부
+           - type
+             1) 타입 : string
+             2) 기본값 : "get"
+             3) 페이지 요청 메소드 (get/post)
+
+
+      # $.mobile.loading()
+        1. $.mobile.loader.prototype.options의 옵션들을 이용하거나 프로퍼티를 이용해 객체 리터럴을 전달하면 페이지 로딩 메시지를 
+           표시하거나 보이지 않게 한다.
+        2. 프로퍼티
+           - theme
+             1) 타입 : string
+             2) 기본값 : "a"
+             3) 메시지에 대한 테마 스와치
+           - text
+             1) 타입 : string
+             2) 기본값 : "loading"
+             3) 로딩 메시지 문자열
+           - textonly
+             1) 타입 : boolean
+             2) 기본값 : false
+             3) true일 경우 메시지가 나타나면 스피너 이미지가 사라진다.
+           - textVisible
+             1) 타입 : boolean
+             2) 기본값 : false
+             3) true일 경우 스피너 아래 메시지가 보인다.
+           - html
+             1) 타입 : string
+             2) 기본값 : ""
+             3) 로더의 innerHTML을 교체
+
+
 --------------------------------------------------------------------------------------------------------------------------
 
 
